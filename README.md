@@ -2,7 +2,7 @@
 
 查询少数派 (sspai.com) 指定日期正式发布的文章，并按互动热度排序。
 
-它既可以作为一个纯 Python 命令行脚本使用，也可以作为 Codex Skill 安装使用。
+它既可以作为一个纯 Python 命令行脚本使用，也可以作为通用 Agent Skill 安装使用。
 
 ## Quick Start
 
@@ -74,9 +74,9 @@ GET https://sspai.com/api/v1/article/index/page/get?limit=50&offset=0
 - `view_count` 不作为热度指标。
 - 查询较早日期时，如果结果为空或明显不完整，可以加大 `--max-pages`。
 
-## Use as a Codex Skill
+## Use as an Agent Skill
 
-这个仓库根目录包含 `SKILL.md`，可以作为 Codex Skill 安装。安装后，当你询问“少数派昨天最火的文章”“sspai 某天热门文章”等问题时，Codex 会优先使用本仓库的脚本查询并整理结果。
+这个仓库根目录包含 `SKILL.md`，可以被支持 Agent Skill 的环境安装或读取。安装后，当你询问“少数派昨天最火的文章”“sspai 某天热门文章”等问题时，Agent 可以按 `SKILL.md` 的工作流运行本仓库脚本并整理结果。
 
 ## Requirements
 
