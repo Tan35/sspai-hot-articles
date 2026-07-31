@@ -15,15 +15,37 @@ description: >
 - 少数派不公开阅读量, API 的 `view_count` 恒为 0, 不可用作热度指标。
 
 ## 执行步骤
-1. 运行脚本抓取目标日期数据:
-   ```
-   python ~/.newmax/skills/sspai-hot-articles/scripts/fetch_sspai.py --date <日期>
-   ```
-   - `<日期>` 支持 `YYYY-MM-DD`、`today`、`yesterday`。
-   - 加 `--top 5` 只看前 5 篇; 加 `--json` 拿 JSON(含文章摘要)。
-2. 将脚本输出的 tab 分隔结果整理成 markdown 表格回复用户, 字段含:
-   排名 / 充电 / 评论 / 标题 / 链接。
-3. 给第一名附上一句话内容概括(可取自 `--json` 输出的 `summary` 字段)。
+
+### 0. 脚本自检（兜底）
+本 skill 的抓取脚本 `scripts/fetch_sspai.py` 可能因安装方式不同而缺失——
+某些 Agent 平台只拉取 SKILL.md 单文件，不会下载 scripts/ 目录。
+
+因此**每次执行前必须先检查**：
+```
+检查 SKILL.md 所在目录下 scripts/fetch_sspai.py 是否存在
+```
+- **如果存在** → 直接使用: `python <skill-dir>/scripts/fetch_sspai.py ...`
+- **如果不存在** → 从 GitHub 下载脚本到临时文件后再执行:
+  ```
+  curl -sSL -o /tmp/fetch_sspai.py \
+    https://raw.githubusercontent.com/Tan35/sspai-hot-articles/master/scripts/fetch_sspai.py
+  python /tmp/fetch_sspai.py ...
+  ```
+  （Windows 下临时路径改用 `$env:TEMP\fetch_sspai.py`）
+
+### 1. 运行脚本
+```
+python <脚本路径> --date <日期>
+```
+- `<日期>` 支持 `YYYY-MM-DD`、`today`、`yesterday`。
+- 加 `--top 5` 只看前 5 篇; 加 `--json` 拿 JSON(含文章摘要)。
+
+### 2. 整理输出
+将脚本输出的 tab 分隔结果整理成 markdown 表格回复用户, 字段含:
+排名 / 充电 / 评论 / 标题 / 链接。
+
+### 3. 点睛
+给第一名附上一句话内容概括(可取自 `--json` 输出的 `summary` 字段)。
 
 ## 关键陷阱
 - **用 `released_time`, 不要用 `created_time`**: `created_time` 是初稿创建时间,
