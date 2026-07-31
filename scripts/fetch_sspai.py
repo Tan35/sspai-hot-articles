@@ -4,7 +4,7 @@
 Fetch 少数派 (sspai.com) articles and rank by popularity for a given date.
 
 数据源: https://sspai.com/api/v1/article/index/page/get (站方前端 JSON 接口, 无鉴权)
-热度口径: 充电数 like_count 为主, 评论数 comment_count 辅助。
+热度口径: 先按充电数 like_count 降序, 充电数相同时再按评论数 comment_count 降序。
 重要: 用 released_time (正式发布时间, UTC+8) 判断发布日期, 不是 created_time。
 
 用法:
@@ -71,8 +71,8 @@ def main():
     ap.add_argument("--date", required=True,
                     help="目标日期 YYYY-MM-DD / today / yesterday")
     ap.add_argument("--top", type=int, default=10, help="输出前 N 篇 (默认 10)")
-    ap.add_argument("--max-pages", type=int, default=8,
-                    help="最多翻页数, 每页 50 篇 (默认 8)")
+    ap.add_argument("--max-pages", type=int, default=40,
+                    help="最多翻页数, 每页 50 篇 (默认 40)")
     ap.add_argument("--json", action="store_true", help="JSON 输出 (含摘要)")
     args = ap.parse_args()
 

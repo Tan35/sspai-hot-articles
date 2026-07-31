@@ -20,11 +20,11 @@ python scripts/fetch_sspai.py --date yesterday --json
 
 ## 热度判定
 
-充电数 (`like_count`) 为主，评论数 (`comment_count`) 为辅。少数派不公开阅读量。
+先按充电数 (`like_count`) 降序，充电数相同时再按评论数 (`comment_count`) 降序。少数派不公开阅读量，接口里的 `view_count` 不作为热度指标。
 
 ## 数据源
 
-少数派前端 JSON 接口 `GET /api/v1/article/index/page/get`，无鉴权。以 `released_time`（正式发布时间）为准，而非 `created_time`（草稿创建时间）。
+少数派前端文章流 JSON 接口 `GET /api/v1/article/index/page/get`，无鉴权，覆盖接口返回的主站文章与 Matrix 投稿。以 `released_time`（正式发布时间）为准，而非 `created_time`（草稿创建时间）。
 
 ## 依赖
 
