@@ -24,6 +24,7 @@ API = "https://sspai.com/api/v1/article/index/page/get"
 POST_URL = "https://sspai.com/post/{}"
 TZ = datetime.timezone(datetime.timedelta(hours=8))  # 北京时间 UTC+8
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+PAGE_LIMIT = 50
 
 
 def ensure_utf8():
@@ -72,7 +73,7 @@ def main():
                     help="目标日期 YYYY-MM-DD / today / yesterday")
     ap.add_argument("--top", type=int, default=10, help="输出前 N 篇 (默认 10)")
     ap.add_argument("--max-pages", type=int, default=40,
-                    help="最多翻页数, 每页 50 篇 (默认 40)")
+                    help="最多请求页数 (默认 40)")
     ap.add_argument("--json", action="store_true", help="JSON 输出 (含摘要)")
     args = ap.parse_args()
 
@@ -80,8 +81,9 @@ def main():
     start_ts, end_ts = day_bounds(target)
 
     hits = []
-    for offset in range(0, args.max_pages * 50, 50):
-        page = fetch_page(50, offset)
+    offset = 0
+    for _ in range(args.max_pages):
+        page = fetch_page(PAGE_LIMIT, offset)
         if not page:
             break
         for a in page:
@@ -92,6 +94,7 @@ def main():
         oldest = min((a.get("released_time") or 0) for a in page)
         if oldest < start_ts:
             break
+        offset += len(page)
 
     hits.sort(key=lambda a: ((a.get("like_count") or 0),
                              (a.get("comment_count") or 0)), reverse=True)

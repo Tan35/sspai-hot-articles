@@ -45,7 +45,7 @@ python scripts/fetch_sspai.py --date 2026-06-01 --max-pages 80
 |---|---|
 | `--date` | 目标日期，支持 `YYYY-MM-DD`、`today`、`yesterday`。必填。 |
 | `--top` | 输出前 N 篇，默认 `10`。 |
-| `--max-pages` | 最多翻页数，每页 50 篇，默认 `40`。查询较早日期时可加大。 |
+| `--max-pages` | 最多请求页数，默认 `40`。查询较早日期时可加大。 |
 | `--json` | 输出结构化 JSON，包含标题、作者、链接、热度指标和摘要。 |
 
 ## Ranking
@@ -66,6 +66,8 @@ GET https://sspai.com/api/v1/article/index/page/get?limit=50&offset=0
 ```
 
 脚本使用 `released_time` 判断文章正式发布日期，而不是 `created_time`。后者可能只是草稿创建时间，会导致日期统计不准。
+
+接口可能不会按请求的 `limit` 返回足量文章，所以脚本会按本页实际返回数量推进 `offset`，避免跳页漏算。
 
 ## Limitations
 

@@ -6,7 +6,8 @@ GET https://sspai.com/api/v1/article/index/page/get?limit=50&offset=0
 ```
 - 无鉴权, GET 即可, 建议携带 `User-Agent` 头。
 - 按 `released_time` 倒序返回首页文章流(主站文章 + Matrix 投稿混排)。
-- 翻页: `offset` 递增 (0, 50, 100, ...)。
+- 翻页: `offset` 按上一页实际返回数量递增。接口可能不按请求的 `limit`
+  返回足量文章, 不能写死按 `limit` 步长翻页。
 - 返回结构: `{"error":0, "msg":"", "data":[文章对象,...]}`。
 
 ## 关键字段
@@ -31,6 +32,8 @@ GET https://sspai.com/api/v1/article/index/page/get?limit=50&offset=0
   数字粘连如 `8543` 分不清), 以 API 字段为准。
 - 该接口是站方 web 端自用的 JSON 接口, 非官方文档化开放 API;
   仅作个人查询用途, 不要高频请求。
+- 服务端可能忽略或限制 `limit`, 例如请求 `limit=50` 时实际只返回 10 条;
+  翻页逻辑必须用 `len(data)` 推进 `offset`。
 
 ## 扩展思路
 - 要查"一段时间内最火"(如本周), 可对多天数据按 `like_count` 全局排序。
