@@ -84,3 +84,10 @@ GET https://sspai.com/api/v1/article/index/page/get?limit=50&offset=0
 
 - Python 3.7+
 - 无第三方依赖，只使用 Python 标准库
+
+## Test
+
+```bash
+python -m unittest discover -s tests -v
+python -m py_compile scripts/fetch_sspai.py tests/test_fetch_sspai.py
+```

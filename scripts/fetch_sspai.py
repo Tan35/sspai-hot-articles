@@ -50,7 +50,21 @@ def parse_date(raw):
         return now
     if raw == "yesterday":
         return now - datetime.timedelta(days=1)
-    return datetime.datetime.strptime(raw, "%Y-%m-%d").date()
+    try:
+        return datetime.datetime.strptime(raw, "%Y-%m-%d").date()
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(
+            "must be YYYY-MM-DD / today / yesterday") from exc
+
+
+def positive_int(raw):
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("must be a positive integer") from exc
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return value
 
 
 def day_bounds(date_obj):
@@ -69,15 +83,16 @@ def fmt_ts(unix):
 
 def main():
     ap = argparse.ArgumentParser(description="少数派指定日期最热文章查询")
-    ap.add_argument("--date", required=True,
+    ap.add_argument("--date", required=True, type=parse_date,
                     help="目标日期 YYYY-MM-DD / today / yesterday")
-    ap.add_argument("--top", type=int, default=10, help="输出前 N 篇 (默认 10)")
-    ap.add_argument("--max-pages", type=int, default=40,
+    ap.add_argument("--top", type=positive_int, default=10,
+                    help="输出前 N 篇 (默认 10)")
+    ap.add_argument("--max-pages", type=positive_int, default=40,
                     help="最多请求页数 (默认 40)")
     ap.add_argument("--json", action="store_true", help="JSON 输出 (含摘要)")
     args = ap.parse_args()
 
-    target = parse_date(args.date)
+    target = args.date
     start_ts, end_ts = day_bounds(target)
 
     hits = []
